@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Aram Cafe's signature drink menu featuring handcrafted matcha lattes, ube lattes, refreshing lemonades, and more. Each drink is made with premium ingredients for rich, bold flavor.">
+    <title>Menu - Aram Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <div class="cursor"></div>
+
+    <nav id="nav">
+        <a href="index.html" class="logo">Aram Cafe</a>
+        <button class="mobile-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header">
+        <h1>Our Menu</h1>
+        <p>Handcrafted drinks made with premium ingredients for bold and refreshing flavor.</p>
+    </section>
+
+    <section class="menu-section">
+        <div class="drinks-grid">
+
+            <div class="drink-card">
+                <img src="img/drinks/1.png" alt="Matcha Latte" class="drink-icon">
+                <h2 class="drink-name">Matcha Latte</h2>
+                <div class="divider"></div>
+                <p class="drink-description">
+                    Smooth and earthy Japanese matcha blended with creamy milk. A perfect balance of rich flavor and calming energy.
+                </p>
+            </div>
+
+            <div class="drink-card">
+                <img src="img/drinks/2.png" alt="Lychee Green Tea" class="drink-icon">
+                <h2 class="drink-name">Lychee Green Tea</h2>
+                <div class="divider"></div>
+                <p class="drink-description">
+                    Refreshing green tea infused with sweet lychee fruit. Light, floral, and perfectly chilled for warm festival days.
+                </p>
+            </div>
+
+            <div class="drink-card">
+                <img src="img/drinks/3.png" alt="Ube Latte" class="drink-icon">
+                <h2 class="drink-name">Ube Latte</h2>
+                <div class="divider"></div>
+                <p class="drink-description">
+                    Creamy purple yam latte with a hint of vanilla. Sweet, smooth, and beautifully vibrant.
+                </p>
+            </div>
+
+            <div class="drink-card">
+                <img src="img/drinks/4.png" alt="Mango Matcha" class="drink-icon">
+                <h2 class="drink-name">Mango Matcha</h2>
+                <div class="divider"></div>
+                <p class="drink-description">
+                    Tropical mango meets earthy matcha in this unique fusion. Tangy and unexpectedly delicious.
+                </p>
+            </div>
+
+            <div class="drink-card">
+                <img src="img/drinks/5.png" alt="Brazilian Lemonade" class="drink-icon">
+                <h2 class="drink-name">Brazilian Lemonade</h2>
+                <div class="divider"></div>
+                <p class="drink-description">
+                    Tangy and refreshing, made with fresh limes and mint. A Brazilian classic and festival favorite.
+                </p>
+            </div>
+
+            <div class="drink-card">
+                <img src="img/drinks/6.png" alt="Biscoff Latte" class="drink-icon">
+                <h2 class="drink-name">Biscoff Latte</h2>
+                <div class="divider"></div>
+                <p class="drink-description">
+                    Rich espresso blended with creamy Biscoff cookie butter. Sweet, spiced, and pure comfort in a cup.
+                </p>
+            </div>
+
+            <div class="drink-card">
+                <img src="img/drinks/7.png" alt="Mango Lassi" class="drink-icon">
+                <h2 class="drink-name">Mango Lassi</h2>
+                <div class="divider"></div>
+                <p class="drink-description">
+                    Tropical mango blended with creamy yogurt for a smooth and refreshing classic.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const cursor = document.querySelector('.cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        const hoverElements = document.querySelectorAll('a, button, .drink-card');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
